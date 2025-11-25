@@ -1,103 +1,140 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
-  <meta charset="UTF-8">
-  <title>Xin lỗi anh</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hừn xin lỗi nè 👉👈</title>
+
+  <!-- Font giống hệt mẫu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
   <style>
     body {
-      background-color: #ffeef2;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      text-align: center;
+      background: #ffeef2;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
       overflow-x: hidden;
+      text-align: center;
     }
-    h1 {
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding-top: 40px;
+    }
+
+    .title {
       color: #e91e63;
-      font-size: 42px;
+      font-size: 38px;
+      font-weight: 400; /* mẫu dùng 300–400 */
     }
-    .message {
-      font-size: 24px;
-      margin: 20px 0;
+
+    .subtitle {
+      font-size: 20px;
+      margin: 10px 0;
+      font-weight: 300;
     }
+
+    .countdown {
+      font-size: 18px;
+      margin-top: 5px;
+      color: #d81b60;
+      font-weight: 300;
+    }
+
     .buttons {
+      margin-top: 40px;
       display: flex;
-      justify-content: space-around;
-      margin: 40px 20px;
-      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
     }
-    .button {
-      padding: 15px 30px;
+
+    .btn {
+      padding: 14px 28px;
       border: none;
-      border-radius: 10px;
-      font-size: 22px;
+      border-radius: 12px;
+      font-size: 20px;
       cursor: pointer;
       transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
     }
+
     .accept {
-      background-color: #4caf50;
+      background: #4caf50;
       color: white;
     }
+
     .reject {
-      background-color: #e53935;
+      background: #e53935;
       color: white;
       position: relative;
     }
-    #result {
-      font-size: 26px;
-      margin-top: 30px;
+
+    .result {
+      font-size: 24px;
+      margin-top: 25px;
       color: #d81b60;
+      font-weight: 300;
     }
-    .cat-gif {
-      width: 200px;
+
+    .cats img {
+      width: 180px;
       margin: 10px;
     }
 
-    /* mèo bay ngang */
+    /* Mèo bay ngang */
     .flying-cat {
       position: absolute;
       width: 120px;
-      height: auto;
-      animation: fly 12s linear infinite;
-      opacity: 0; /* bắt đầu ẩn */
+      animation: fly linear infinite;
+      opacity: 0;
     }
 
     @keyframes fly {
-      0% { left: -150px; opacity: 1; }
-      100% { left: 100vw; opacity: 1; }
-    }
+      0% {
+        left: -150px;
+        opacity: 1;
+      }
 
-    #countdown {
-      font-size: 20px;
-    }
-    audio {
-      margin-top: 20px;
+      100% {
+        left: 100vw;
+        opacity: 1;
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <h1>Bạn nhỏ ơi đừng dỗi nữa 👉👈</h1>
-  <div class="message" style="float:left; width:45%;">Hường biết saiii rồi, tha lỗi đi mờ 🥺<br><div id="countdown">Đếm ngược thời gian dỗi: 10 giây</div></div>
-  <div class="message" style="float:right; width:45%;">Tha lỗi hay... cũng tha lỗi hẹ hẹ 🤭</div>
-
-  <div style="clear:both;"></div>
-
-  <div class="buttons">
-    <button class="button accept" onclick="showResult()">Tha lỗi đó</button>
-    <button class="button reject" id="rejectBtn" onmouseover="moveButton()">Khôngggg</button>
-  </div>
-
-  <div id="result"></div>
-
-  <div id="cats"></div>
-
-  <audio controls autoplay loop>
+  <audio class="song" loop autoplay>
     <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_1425a3ed49.mp3" type="audio/mpeg">
-    Trình duyệt của bạn không hỗ trợ phát âm thanh.
   </audio>
 
+  <div class="container">
+    <h1 class="title">Bạn ơi… đừng dỗi nữa 😥</h1>
+    <p class="subtitle">Hừn biết sai rồi, tha lỗi nha 🥺</p>
+    <p class="countdown" id="countdown">Đếm ngược thời gian dỗi: 10 giây</p>
+
+    <p class="subtitle" style="margin-top:30px;">Tha lỗi hay… cũng tha lỗi 🤭</p>
+
+    <div class="buttons">
+      <button class="btn accept" onclick="showResult()">Tha lỗi đó 💗</button>
+      <button class="btn reject" id="rejectBtn" onmouseover="moveButton()">Khôngggg 😡</button>
+    </div>
+
+    <div id="result" class="result"></div>
+    <div id="cats" class="cats"></div>
+  </div>
+
   <script>
+    // Countdown
     let countdown = 10;
     let countdownEl = document.getElementById("countdown");
+
     let interval = setInterval(() => {
       countdown--;
       if (countdown <= 0) {
@@ -108,19 +145,19 @@
       }
     }, 1000);
 
+    // Hiện mèo gõ phím
     function showResult() {
       document.getElementById("result").innerHTML = "Oke cảm ơn nhiuuu 🐱💗";
       let cats = document.getElementById("cats");
 
-      /* Chỉ còn 2 ảnh mèo gõ phím */
       for (let i = 0; i < 2; i++) {
         let img = document.createElement("img");
         img.src = "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif";
-        img.className = "cat-gif";
         cats.appendChild(img);
       }
     }
 
+    // Nút né
     function moveButton() {
       const btn = document.getElementById("rejectBtn");
       btn.style.position = "absolute";
@@ -128,27 +165,20 @@
       btn.style.left = Math.random() * window.innerWidth + "px";
     }
 
-    /* ========================
-       MÈO BAY NGANG LẦN LƯỢT
-       ======================== */
+    // Mèo bay ngang
     for (let i = 0; i < 4; i++) {
       let cat = document.createElement("img");
       cat.src = "https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif";
       cat.className = "flying-cat";
 
-      let maxTop = 250;
-      cat.style.top = Math.random() * maxTop + "px";
-
-      // delay để chạy lần lượt (con 1 → con 2 → con 3 → con 4)
-      cat.style.animationDelay = (i * 4) + "s";  
-      // bay chậm 12–16s
+      cat.style.top = Math.random() * 250 + "px";
+      cat.style.animationDelay = i * 4 + "s";
       cat.style.animationDuration = (12 + Math.random() * 4) + "s";
 
       document.body.appendChild(cat);
     }
   </script>
 
-  <div style="margin-top: 30px; font-size: 18px;">Gửi từ Hường repair - ĐỨA BIẾT LỖI RỒI</div>
-
 </body>
+
 </html>
