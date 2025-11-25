@@ -50,15 +50,21 @@
       width: 200px;
       margin: 10px;
     }
+
+    /* mèo bay ngang */
     .flying-cat {
       position: absolute;
-      top: -100px;
-      animation: fly 10s infinite linear;
+      width: 120px;
+      height: auto;
+      animation: fly 12s linear infinite;
+      opacity: 0; /* bắt đầu ẩn */
     }
+
     @keyframes fly {
-      0% { left: -100px; }
-      100% { left: 100vw; }
+      0% { left: -150px; opacity: 1; }
+      100% { left: 100vw; opacity: 1; }
     }
+
     #countdown {
       font-size: 20px;
     }
@@ -69,7 +75,7 @@
 </head>
 <body>
 
-  <h1>Bạn nhỏ ơi đừng dỗi nữa 😥</h1>
+  <h1>Bạn nhỏ ơi đừng dỗi nữa 👉👈</h1>
   <div class="message" style="float:left; width:45%;">Hường biết saiii rồi, tha lỗi đi mờ 🥺<br><div id="countdown">Đếm ngược thời gian dỗi: 10 giây</div></div>
   <div class="message" style="float:right; width:45%;">Tha lỗi hay... cũng tha lỗi hẹ hẹ 🤭</div>
 
@@ -103,9 +109,11 @@
     }, 1000);
 
     function showResult() {
-      document.getElementById("result").innerHTML = "Oke cảm ơn Vi lọ lem nhiuuu 🐱💗";
+      document.getElementById("result").innerHTML = "Oke cảm ơn nhiuuu 🐱💗";
       let cats = document.getElementById("cats");
-      for (let i = 0; i < 5; i++) {
+
+      /* Chỉ còn 2 ảnh mèo gõ phím */
+      for (let i = 0; i < 2; i++) {
         let img = document.createElement("img");
         img.src = "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif";
         img.className = "cat-gif";
@@ -120,17 +128,27 @@
       btn.style.left = Math.random() * window.innerWidth + "px";
     }
 
-    for (let i = 0; i < 10; i++) {
+    /* ========================
+       MÈO BAY NGANG LẦN LƯỢT
+       ======================== */
+    for (let i = 0; i < 4; i++) {
       let cat = document.createElement("img");
       cat.src = "https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif";
       cat.className = "flying-cat";
-      cat.style.top = Math.random() * window.innerHeight + "px";
-      cat.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+      let maxTop = 250;
+      cat.style.top = Math.random() * maxTop + "px";
+
+      // delay để chạy lần lượt (con 1 → con 2 → con 3 → con 4)
+      cat.style.animationDelay = (i * 4) + "s";  
+      // bay chậm 12–16s
+      cat.style.animationDuration = (12 + Math.random() * 4) + "s";
+
       document.body.appendChild(cat);
     }
   </script>
 
-  <div style="margin-top: 30px; font-size: 18px;">Gửi từ Xuân - ĐỨA BIẾT LỖI RỒI</div>
+  <div style="margin-top: 30px; font-size: 18px;">Gửi từ Hường repair - ĐỨA BIẾT LỖI RỒI</div>
 
 </body>
 </html>
